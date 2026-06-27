@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Princess!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blush-pink: #f5d5d8;
+            --rose-gold: #d4877a;
+            --deep-rose: #8b4c4d;
+            --warm-white: #faf8f5;
+            --accent-gold: #e8a876;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--warm-white);
+            color: var(--deep-rose);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Floating Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-20px) translateX(10px); }
+            50% { transform: translateY(-40px) translateX(-10px); }
+            75% { transform: translateY(-20px) translateX(10px); }
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Background Animation Container */
+        .animation-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+        }
+
+        /* Main Content */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--blush-pink) 0%, var(--warm-white) 50%, var(--blush-pink) 100%);
+            padding: 40px 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--rose-gold);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--rose-gold);
+            min-width: 80px;
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--deep-rose);
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.85rem;
+            color: var(--rose-gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+        }
+
+        .scroll-button {
+            background: linear-gradient(135deg, var(--rose-gold), var(--accent-gold));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(212, 135, 122, 0.3);
+        }
+
+        .scroll-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 135, 122, 0.5);
+        }
+
+        /* About Her Section */
+        .about-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--warm-white) 0%, rgba(245, 213, 216, 0.5) 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--deep-rose);
+            margin-bottom: 50px;
+            animation: fadeInDown 0.8s ease-out;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-images {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            animation: slideInFromLeft 0.8s ease-out;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, var(--blush-pink), var(--rose-gold));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(212, 135, 122, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .image-placeholder:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(212, 135, 122, 0.3);
+        }
+
+        .about-content {
+            animation: slideInFromRight 0.8s ease-out;
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--rose-gold);
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .love-quote {
+            background: rgba(212, 135, 122, 0.1);
+            padding: 25px;
+            border-left: 4px solid var(--rose-gold);
+            margin: 30px 0;
+            border-radius: 8px;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--deep-rose);
+            font-family: 'Georgia', serif;
+            line-height: 1.8;
+        }
+
+        /* Acronym Section */
+        .acronym-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(245, 213, 216, 0.8) 0%, var(--warm-white) 100%);
+        }
+
+        .acronym-container {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .acronym-item {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(212, 135, 122, 0.15);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--rose-gold);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .acronym-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(212, 135, 122, 0.25);
+        }
+
+        .acronym-letter {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--rose-gold);
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--accent-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .acronym-title {
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .acronym-description {
+            color: var(--rose-gold);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Birthday Card Section */
+        .card-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--warm-white) 0%, rgba(245, 213, 216, 0.4) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .card-wrapper {
+            perspective: 1000px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 500px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(212, 135, 122, 0.3);
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card.opened {
+            transform: rotateY(180deg);
+        }
+
+        .card-front {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--blush-pink), var(--rose-gold));
+            padding: 40px;
+            backface-visibility: hidden;
+        }
+
+        .card-front h3 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-front p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+        }
+
+        .card-front .heart-icon {
+            font-size: 3rem;
+            margin-top: 20px;
+            animation: float 3s infinite;
+        }
+
+        .card-back {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: white;
+            padding: 40px;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            overflow-y: auto;
+        }
+
+        .card-back p {
+            font-family: 'Georgia', serif;
+            font-size: 1.1rem;
+            color: var(--deep-rose);
+            line-height: 1.9;
+            font-weight: 400;
+        }
+
+        .card-back .close-hint {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--rose-gold);
+            font-style: italic;
+        }
+
+        /* Audio Toggle Button */
+        .audio-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--accent-gold));
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(212, 135, 122, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+            color: white;
+        }
+
+        .audio-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 35px rgba(212, 135, 122, 0.6);
+        }
+
+        .audio-toggle.muted {
+            background: linear-gradient(135deg, #b0b0b0, #d0d0d0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .countdown-item {
+                padding: 15px 20px;
+                min-width: 70px;
+            }
+
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .acronym-container {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                height: 500px;
+            }
+
+            .card-front h3 {
+                font-size: 1.5rem;
+            }
+
+            .card-back p {
+                font-size: 1rem;
+            }
+
+            .audio-toggle {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 30px 15px;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+                margin-bottom: 15px;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+                margin-bottom: 25px;
+            }
+
+            .countdown {
+                gap: 8px;
+                margin-bottom: 25px;
+            }
+
+            .countdown-item {
+                padding: 12px 15px;
+                min-width: 60px;
+            }
+
+            .countdown-number {
+                font-size: 1.2rem;
+            }
+
+            .countdown-label {
+                font-size: 0.7rem;
+            }
+
+            .scroll-button {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .about-section,
+            .acronym-section,
+            .card-section {
+                padding: 50px 15px;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 30px;
+            }
+
+            .about-images {
+                gap: 15px;
+            }
+
+            .image-placeholder {
+                height: 200px;
+                font-size: 1rem;
+            }
+
+            .about-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .about-content p {
+                font-size: 1rem;
+            }
+
+            .love-quote {
+                padding: 20px;
+                margin: 20px 0;
+                font-size: 1rem;
+            }
+
+            .acronym-item {
+                padding: 20px;
+            }
+
+            .acronym-letter {
+                font-size: 2.2rem;
+            }
+
+            .acronym-title {
+                font-size: 1.2rem;
+            }
+
+            .acronym-description {
+                font-size: 0.95rem;
+            }
+
+            .card {
+                max-width: 90%;
+                height: 450px;
+            }
+
+            .card-front,
+            .card-back {
+                padding: 30px 20px;
+            }
+
+            .card-front h3 {
+                font-size: 1.3rem;
+                margin-bottom: 15px;
+            }
+
+            .card-front p {
+                font-size: 1rem;
+            }
+
+            .card-back p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+        }
+
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        /* Smooth Scroll Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animations -->
+    <div class="animation-background" id="animationBg"></div>
+
+    <!-- Audio Toggle Button -->
+    <button class="audio-toggle" id="audioToggle" title="Toggle Background Music">
+        🎵
+    </button>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+        <!-- Hero Section -->
+        <section class="hero" id="heroSection">
+            <h1>✨ Happy Birthday, My Princess! ✨</h1>
+            <p class="hero-subtitle">Celebrating the most beautiful soul in the world.</p>
+            
+            <div class="countdown" id="countdownTimer">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">0</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">0</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">0</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">0</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+
+            <button class="scroll-button" onclick="document.getElementById('aboutSection').scrollIntoView({behavior: 'smooth'});">
+                Continue My Love ↓
+            </button>
+        </section>
+
+        <!-- About Her Section -->
+        <section class="about-section" id="aboutSection">
+            <h2 class="section-title">The Girl Who Stole My Heart</h2>
+            
+            <div class="about-container">
+                <div class="about-images">
+                    <div class="image-placeholder">📸 Photo Placeholder 1</div>
+                    <div class="image-placeholder">📸 Photo Placeholder 2</div>
+                </div>
+
+                <div class="about-content">
+                    <h2>Esther</h2>
+                    <p>From the moment you entered my life, everything changed. You are not just a girlfriend; you are the reason my heart beats, the reason my days are filled with joy, and the reason I believe in forever.</p>
+
+                    <div class="love-quote">
+                        "In all the world, there is no heart for me like yours. — Jane Austen"
+                    </div>
+
+                    <p>Every smile you give me, every laugh we share, every moment with you is a treasure I will never take for granted. You inspire me to be a better person every single day.</p>
+
+                    <div class="love-quote">
+                        "I have crossed oceans of time to find you. — Dracula"
+                    </div>
+
+                    <p>Your love has transformed my entire world into something beautiful and magical. Thank you for being the most incredible woman I've ever known.</p>
+
+                    <div class="love-quote">
+                        "You are my greatest adventure and my safest harbor. — Unknown"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Acronym Section -->
+        <section class="acronym-section">
+            <h2 class="section-title">PRINCESS ESTHER</h2>
+            
+            <div class="acronym-container">
+                <div class="acronym-item">
+                    <div class="acronym-letter">P</div>
+                    <div class="acronym-title">Passionate</div>
+                    <div class="acronym-description">Always chasing her dreams with a beautiful fire in her heart</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">R</div>
+                    <div class="acronym-title">Radiant</div>
+                    <div class="acronym-description">Her smile lights up even the darkest of days</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">I</div>
+                    <div class="acronym-title">Incredible</div>
+                    <div class="acronym-description">In every single thing she does and everything she is</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">N</div>
+                    <div class="acronym-title">Nurturing</div>
+                    <div class="acronym-description">A kind, gentle soul who cares so deeply for others</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">C</div>
+                    <div class="acronym-title">Captivating</div>
+                    <div class="acronym-description">Utterly beautiful, inside and out</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">E</div>
+                    <div class="acronym-title">Elegant</div>
+                    <div class="acronym-description">Carrying herself with grace and undeniable charm</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">S</div>
+                    <div class="acronym-title">Sweet</div>
+                    <div class="acronym-description">The most loving and thoughtful partner I could ever ask for</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">S</div>
+                    <div class="acronym-title">Supportive</div>
+                    <div class="acronym-description">My biggest cheerleader and my absolute rock</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">E</div>
+                    <div class="acronym-title">Enchanting</div>
+                    <div class="acronym-description">Bringing a touch of magic into my everyday life</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">S</div>
+                    <div class="acronym-title">Soulful</div>
+                    <div class="acronym-description">Possessing a deep, beautiful, and genuine heart</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">T</div>
+                    <div class="acronym-title">Treasure</div>
+                    <div class="acronym-description">My greatest gift and the one I will cherish forever</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">H</div>
+                    <div class="acronym-title">Honest</div>
+                    <div class="acronym-description">True, real, and beautifully authentic in every way</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">E</div>
+                    <div class="acronym-title">Everlasting</div>
+                    <div class="acronym-description">My love for her, which grows stronger with every passing second</div>
+                </div>
+
+                <div class="acronym-item">
+                    <div class="acronym-letter">R</div>
+                    <div class="acronym-title">Rare</div>
+                    <div class="acronym-description">A truly one-of-a-kind woman who can never be replaced</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Birthday Card Section -->
+        <section class="card-section">
+            <div class="card-wrapper">
+                <div class="card" id="birthdayCard">
+                    <!-- Front of Card -->
+                    <div class="card-front">
+                        <h3>Happy Birthday 🎂</h3>
+                        <p>Click to open your special birthday message</p>
+                        <div class="heart-icon">💝</div>
+                    </div>
+
+                    <!-- Back of Card -->
+                    <div class="card-back">
+                        <p>Happy Birthday to the most incredible woman in the world. Today is all about celebrating you, but honestly, I feel like I'm the one who got the greatest gift just by having you in my life. Loving you has changed my world in the best possible way. You bring so much light, warmth, and genuine happiness into my everyday life. You aren't just my girlfriend; you are my best friend, my biggest supporter, and my favorite part of every single day. I want you to know how deeply you are loved—not just today because it's your birthday, but every single day. Happy birthday, my love. Here is to you, to us, and to many, many more.</p>
+                        <p class="close-hint">Click again to close</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Initialize background animations
+        function initializeBackgroundAnimations() {
+            const bg = document.getElementById('animationBg');
+            
+            // Create floating hearts
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.animationDuration = (5 + Math.random() * 4) + 's';
+                bg.appendChild(heart);
+            }
+
+            // Create sparkles
+            for (let i = 0; i < 15; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                sparkle.style.animationDuration = (2 + Math.random() * 1.5) + 's';
+                bg.appendChild(sparkle);
+            }
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            // Get the next birthday (you can customize this date)
+            const today = new Date();
+            let birthdayDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            
+            // If today has passed, set it to next year
+            if (birthdayDate < today) {
+                birthdayDate = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate());
+            }
+
+            const timeRemaining = birthdayDate - today;
+
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Birthday Card Interaction
+        function setupCardInteraction() {
+            const card = document.getElementById('birthdayCard');
+            card.addEventListener('click', function() {
+                this.classList.toggle('opened');
+            });
+        }
+
+        // Audio Toggle Button
+        function setupAudioToggle() {
+            const audioToggle = document.getElementById('audioToggle');
+            let isMuted = true;
+
+            audioToggle.addEventListener('click', function() {
+                isMuted = !isMuted;
+                if (isMuted) {
+                    audioToggle.classList.add('muted');
+                    audioToggle.textContent = '🔇';
+                } else {
+                    audioToggle.classList.remove('muted');
+                    audioToggle.textContent = '🎵';
+                }
+                // Add actual audio functionality here when you have a music file
+                console.log(isMuted ? 'Music muted' : 'Music playing');
+            });
+        }
+
+        // Scroll Animation for Elements
+        function observeElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.acronym-item').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Initialize everything on page load
+        window.addEventListener('load', function() {
+            initializeBackgroundAnimations();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            setupCardInteraction();
+            setupAudioToggle();
+            observeElements();
+        });
+
+        // Mobile responsiveness
+        window.addEventListener('resize', function() {
+            // Re-adjust on resize if needed
+        });
+    </script>
+</body>
+</html>
